@@ -48,9 +48,8 @@ class ReportDetailScreen extends StatelessWidget {
               const SizedBox(height: 22),
               Text(
                 report.category.label,
-                style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                  fontWeight: FontWeight.w800,
-                ),
+                style: Theme.of(context).textTheme.headlineSmall
+                    ?.copyWith(fontWeight: FontWeight.w800),
               ),
               const SizedBox(height: 11),
               Wrap(
@@ -118,9 +117,8 @@ class ReportDetailScreen extends StatelessWidget {
               else ...[
                 Text(
                   'Status timeline',
-                  style: Theme.of(
-                    context,
-                  ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+                  style: Theme.of(context).textTheme.titleLarge
+                      ?.copyWith(fontWeight: FontWeight.w700),
                 ),
                 const SizedBox(height: 12),
                 SurfacePanel(
@@ -191,10 +189,7 @@ class _TimelineStep extends StatelessWidget {
           ),
           const SizedBox(width: 12),
           Padding(
-            padding: EdgeInsets.only(
-              top: 1,
-              bottom: isLast ? 0 : 20,
-            ),
+            padding: EdgeInsets.only(top: 1, bottom: isLast ? 0 : 20),
             child: Text(
               status.label,
               style: TextStyle(

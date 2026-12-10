@@ -99,7 +99,11 @@ class HomeScreen extends StatelessWidget {
                   ),
                 _HeroCard(onReport: onReport),
                 const SizedBox(height: 24),
-                SectionHeading('Your impact', action: 'View history', onAction: onHistory),
+                SectionHeading(
+                  'Your impact',
+                  action: 'View history',
+                  onAction: onHistory,
+                ),
                 const SizedBox(height: 12),
                 LayoutBuilder(
                   builder: (context, constraints) {
@@ -179,7 +183,9 @@ class HomeScreen extends StatelessWidget {
                         'their progress will appear here.',
                   )
                 else if (snapshot.hasError)
-                  ErrorState(message: 'Could not load reports: ${snapshot.error}')
+                  ErrorState(
+                    message: 'Could not load reports: ${snapshot.error}',
+                  )
                 else if (!snapshot.hasData)
                   const Center(
                     child: Padding(
@@ -304,7 +310,10 @@ class _HeroCard extends StatelessWidget {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Container(
-                padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 10,
+                  vertical: 6,
+                ),
                 decoration: BoxDecoration(
                   color: AppColors.turquoise.withValues(alpha: 0.12),
                   borderRadius: BorderRadius.circular(30),
@@ -375,9 +384,8 @@ class _ImpactCard extends StatelessWidget {
             const SizedBox(height: 12),
             Text(
               value,
-              style: Theme.of(
-                context,
-              ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.w800),
+              style: Theme.of(context).textTheme.headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.w800),
             ),
             const SizedBox(height: 2),
             Text(

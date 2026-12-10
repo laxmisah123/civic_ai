@@ -46,3 +46,5 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+firebase.env.json
+/ios/Flutter/GoogleMaps.xcconfig

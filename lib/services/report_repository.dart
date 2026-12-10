@@ -7,13 +7,12 @@ import 'auth_service.dart';
 import 'local_report_store.dart';
 
 class ReportRepository {
-  ReportRepository({
-    required LocalReportStore localStore,
+  ReportRepository(
+    this._localStore, {
     FirebaseFirestore? firestore,
     FirebaseStorage? storage,
     AuthService? authService,
-  }) : _localStore = localStore,
-       _firestore = firestore ?? FirebaseFirestore.instance,
+  }) : _firestore = firestore ?? FirebaseFirestore.instance,
        _storage = storage ?? FirebaseStorage.instance,
        _authService = authService ?? AuthService();
 
@@ -49,12 +48,10 @@ class ReportRepository {
   Future<void> _uploadDraft(OfflineReportDraft draft) async {
     final user = await _authService.ensureSignedIn();
     final report = _firestore.collection('reports').doc(draft.id);
-    final publicReport = _firestore
-        .collection('publicReports')
-        .doc(draft.id);
-    final imageReference = _storage
-        .ref()
-        .child('reports/${user.uid}/${draft.id}');
+    final publicReport = _firestore.collection('publicReports').doc(draft.id);
+    final imageReference = _storage.ref().child(
+      'reports/${user.uid}/${draft.id}',
+    );
 
     await imageReference.putData(
       draft.imageBytes,
@@ -97,7 +94,9 @@ class ReportRepository {
         .snapshots()
         .map(
           (snapshot) => snapshot.docs
-              .map((document) => CivicReport.fromMap(document.id, document.data()))
+              .map(
+                (document) => CivicReport.fromMap(document.id, document.data()),
+              )
               .toList(growable: false),
         );
   }
@@ -110,7 +109,9 @@ class ReportRepository {
         .snapshots()
         .map(
           (snapshot) => snapshot.docs
-              .map((document) => CivicReport.fromMap(document.id, document.data()))
+              .map(
+                (document) => CivicReport.fromMap(document.id, document.data()),
+              )
               .toList(growable: false),
         );
   }

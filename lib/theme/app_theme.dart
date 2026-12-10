@@ -14,16 +14,17 @@ abstract final class AppColors {
 }
 
 ThemeData buildAppTheme() {
-  final colorScheme = ColorScheme.fromSeed(
-    seedColor: AppColors.turquoise,
-    brightness: Brightness.dark,
-    surface: AppColors.surface,
-  ).copyWith(
-    primary: AppColors.turquoise,
-    secondary: AppColors.blue,
-    surface: AppColors.surface,
-    error: AppColors.danger,
-  );
+  final colorScheme =
+      ColorScheme.fromSeed(
+        seedColor: AppColors.turquoise,
+        brightness: Brightness.dark,
+        surface: AppColors.surface,
+      ).copyWith(
+        primary: AppColors.turquoise,
+        secondary: AppColors.blue,
+        surface: AppColors.surface,
+        error: AppColors.danger,
+      );
 
   return ThemeData(
     useMaterial3: true,

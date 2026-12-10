@@ -59,8 +59,7 @@ class IssueMapScreen extends StatelessWidget {
 
           final locatedReports = snapshot.data!
               .where(
-                (report) =>
-                    report.latitude != null && report.longitude != null,
+                (report) => report.latitude != null && report.longitude != null,
               )
               .toList(growable: false);
           if (!_googleMapsConfigured) {
@@ -183,11 +182,11 @@ class _MapSetupState extends StatelessWidget {
             title: 'Map setup needed',
             message: kIsWeb
                 ? 'Configure the Google Maps JavaScript API in web/index.html '
-                    'and enable Maps JavaScript API in Google Cloud, then run '
-                    'with --dart-define=GOOGLE_MAPS_CONFIGURED=true.'
+                      'and enable Maps JavaScript API in Google Cloud, then run '
+                      'with --dart-define=GOOGLE_MAPS_CONFIGURED=true.'
                 : 'Add a restricted Google Maps API key to your native app '
-                    'configuration, then run with '
-                    '--dart-define=GOOGLE_MAPS_CONFIGURED=true.',
+                      'configuration, then run with '
+                      '--dart-define=GOOGLE_MAPS_CONFIGURED=true.',
             action: OutlinedButton.icon(
               onPressed: onReport,
               icon: const Icon(Icons.add_a_photo_outlined),

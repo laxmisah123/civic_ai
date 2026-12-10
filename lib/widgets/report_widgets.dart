@@ -68,10 +68,7 @@ class SetupNotice extends StatelessWidget {
                 const SizedBox(height: 5),
                 Text(
                   message,
-                  style: const TextStyle(
-                    color: AppColors.muted,
-                    height: 1.45,
-                  ),
+                  style: const TextStyle(color: AppColors.muted, height: 1.45),
                 ),
               ],
             ),
@@ -97,9 +94,8 @@ class SectionHeading extends StatelessWidget {
         Expanded(
           child: Text(
             title,
-            style: Theme.of(
-              context,
-            ).textTheme.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+            style: Theme.of(context).textTheme.titleLarge
+                ?.copyWith(fontWeight: FontWeight.w700),
           ),
         ),
         if (action != null)

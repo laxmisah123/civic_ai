@@ -1,11 +1,11 @@
 {
-    "name": "civic_ai",
-    "short_name": "civic_ai",
+    "name": "CivicAI — Better cities, together",
+    "short_name": "CivicAI",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#07111F",
+    "theme_color": "#07111F",
+    "description": "Report civic issues and help make Nepal's cities better.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

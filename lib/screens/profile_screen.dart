@@ -101,7 +101,8 @@ class _ProfileBody extends StatelessWidget {
         if (!firebaseReady)
           SetupNotice(
             title: 'Firebase is not connected',
-            message: firebaseError ??
+            message:
+                firebaseError ??
                 'Connect your Firebase project to enable secure report '
                     'history and Gemini analysis.',
           )

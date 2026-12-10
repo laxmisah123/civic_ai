@@ -1,5 +1,6 @@
 import 'package:firebase_ai/firebase_ai.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 import 'package:geolocator/geolocator.dart';
 import 'package:hive_ce_flutter/hive_flutter.dart';
@@ -50,6 +51,14 @@ class _CreateReportScreenState extends State<CreateReportScreen> {
   String? _analysisMessage;
   String? _locationMessage;
 
+  bool get _cameraSupported {
+    if (kIsWeb) return true;
+    return switch (defaultTargetPlatform) {
+      TargetPlatform.android || TargetPlatform.iOS => true,
+      _ => false,
+    };
+  }
+
   @override
   void dispose() {
     _descriptionController.dispose();
@@ -71,6 +80,8 @@ class _CreateReportScreenState extends State<CreateReportScreen> {
       });
     } on PlatformException catch (error) {
       if (mounted) _showMessage('Could not select the image: ${error.message}');
+    } on MissingPluginException catch (error) {
+      if (mounted) _showMessage('Image selection is unavailable: $error');
     }
   }
 
@@ -91,6 +102,10 @@ class _CreateReportScreenState extends State<CreateReportScreen> {
                   color: AppColors.turquoise,
                 ),
                 title: const Text('Take a photo'),
+                subtitle: _cameraSupported
+                    ? null
+                    : const Text('Use photo library on this device'),
+                enabled: _cameraSupported,
                 onTap: () async {
                   Navigator.pop(context);
                   await _chooseImage(ImageSource.camera);
@@ -159,17 +174,23 @@ class _CreateReportScreenState extends State<CreateReportScreen> {
       }
     } on FirebaseException catch (error) {
       if (mounted) {
-        setState(() => _analysisMessage = 'Firebase AI error: ${error.message}');
+        setState(
+          () => _analysisMessage = 'Firebase AI error: ${error.message}',
+        );
       }
     } on FormatException catch (error) {
       if (mounted) setState(() => _analysisMessage = error.message);
     } on MissingPluginException catch (error) {
       if (mounted) {
-        setState(() => _analysisMessage = 'AI is unavailable on this target: $error');
+        setState(
+          () => _analysisMessage = 'AI is unavailable on this target: $error',
+        );
       }
     } on PlatformException catch (error) {
       if (mounted) {
-        setState(() => _analysisMessage = 'Could not read the image: ${error.message}');
+        setState(
+          () => _analysisMessage = 'Could not read the image: ${error.message}',
+        );
       }
     } finally {
       if (mounted) setState(() => _isAnalyzing = false);
@@ -192,7 +213,10 @@ class _CreateReportScreenState extends State<CreateReportScreen> {
       if (mounted) setState(() => _locationMessage = error.message);
     } on PlatformException catch (error) {
       if (mounted) {
-        setState(() => _locationMessage = 'Could not access location: ${error.message}');
+        setState(
+          () =>
+              _locationMessage = 'Could not access location: ${error.message}',
+        );
       }
     } finally {
       if (mounted) setState(() => _isLocating = false);
@@ -297,9 +321,8 @@ class _CreateReportScreenState extends State<CreateReportScreen> {
                 children: [
                   Text(
                     'What needs attention?',
-                    style: Theme.of(context).textTheme.headlineSmall?.copyWith(
-                      fontWeight: FontWeight.w800,
-                    ),
+                    style: Theme.of(context).textTheme.headlineSmall
+                        ?.copyWith(fontWeight: FontWeight.w800),
                   ),
                   const SizedBox(height: 7),
                   const Text(
@@ -308,10 +331,7 @@ class _CreateReportScreenState extends State<CreateReportScreen> {
                     style: TextStyle(color: AppColors.muted, height: 1.45),
                   ),
                   const SizedBox(height: 20),
-                  _PhotoPicker(
-                    image: _image,
-                    onTap: _showImagePicker,
-                  ),
+                  _PhotoPicker(image: _image, onTap: _showImagePicker),
                   const SizedBox(height: 12),
                   OutlinedButton.icon(
                     onPressed: _image == null || _isAnalyzing
@@ -341,9 +361,8 @@ class _CreateReportScreenState extends State<CreateReportScreen> {
                   const SizedBox(height: 22),
                   Text(
                     'Report details',
-                    style: Theme.of(context).textTheme.titleLarge?.copyWith(
-                      fontWeight: FontWeight.w700,
-                    ),
+                    style: Theme.of(context).textTheme.titleLarge
+                        ?.copyWith(fontWeight: FontWeight.w700),
                   ),
                   const SizedBox(height: 12),
                   DropdownButtonFormField<IssueCategory>(
@@ -363,8 +382,7 @@ class _CreateReportScreenState extends State<CreateReportScreen> {
                       if (value == null) return;
                       setState(() => _category = value);
                       if (_departmentController.text.isEmpty) {
-                        _departmentController.text =
-                            value.defaultDepartment;
+                        _departmentController.text = value.defaultDepartment;
                       }
                     },
                   ),
@@ -538,10 +556,7 @@ class _PhotoPicker extends StatelessWidget {
                       SizedBox(height: 5),
                       Text(
                         'Camera or photo library',
-                        style: TextStyle(
-                          color: AppColors.muted,
-                          fontSize: 12,
-                        ),
+                        style: TextStyle(color: AppColors.muted, fontSize: 12),
                       ),
                     ],
                   )

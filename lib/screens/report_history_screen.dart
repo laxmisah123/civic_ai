@@ -30,7 +30,8 @@ class ReportHistoryScreen extends StatelessWidget {
             return Padding(
               padding: const EdgeInsets.all(20),
               child: ErrorState(
-                message: 'Could not load offline reports: '
+                message:
+                    'Could not load offline reports: '
                     '${draftSnapshot.error}',
               ),
             );
@@ -45,7 +46,8 @@ class ReportHistoryScreen extends StatelessWidget {
                 return Padding(
                   padding: const EdgeInsets.all(20),
                   child: ErrorState(
-                    message: 'Could not load your reports: '
+                    message:
+                        'Could not load your reports: '
                         '${reportSnapshot.error}',
                   ),
                 );
@@ -81,7 +83,7 @@ class ReportHistoryScreen extends StatelessWidget {
             message: firebaseReady
                 ? 'Create a report to follow its review and resolution progress.'
                 : 'Reports can be saved on this device while offline. '
-                    'Connect Firebase to sync them across sessions.',
+                      'Connect Firebase to sync them across sessions.',
             action: FilledButton.icon(
               onPressed: onReport,
               icon: const Icon(Icons.add),

@@ -7,6 +7,7 @@ import 'package:hive_ce_flutter/hive_flutter.dart';
 import 'package:material_ui/material_ui.dart';
 
 import 'models/civic_report.dart';
+import 'config/firebase_config.dart';
 import 'screens/create_report_screen.dart';
 import 'screens/home_screen.dart';
 import 'screens/issue_map_screen.dart';
@@ -39,11 +40,23 @@ Future<void> main() async {
   String? firebaseError = localStoreError;
   if (_supportsFirebase) {
     try {
-      if (Firebase.apps.isEmpty) await Firebase.initializeApp();
-      firebaseReady = Firebase.apps.isNotEmpty;
+      final options = CivicFirebaseConfig.options;
+      if (kIsWeb && options == null) {
+        firebaseError =
+            'Add your Firebase web app values to firebase.env.json to '
+            'enable cloud features. The dashboard and offline reports are '
+            'available without them.';
+      } else {
+        if (Firebase.apps.isEmpty) {
+          await Firebase.initializeApp(options: options);
+        }
+        firebaseReady = Firebase.apps.isNotEmpty;
+      }
     } on FirebaseException catch (error) {
       firebaseError =
           'Firebase is not configured: ${error.message ?? error.code}';
+    } on StateError catch (error) {
+      firebaseError = error.message.toString();
     } on MissingPluginException {
       firebaseError =
           'Firebase plugins are unavailable for this build target. '
@@ -164,7 +177,7 @@ class _MainNavigationState extends State<MainNavigation> {
   void initState() {
     super.initState();
     _repository = _appFirebaseReady
-        ? ReportRepository(localStore: widget.localStore!)
+        ? ReportRepository(widget.localStore!)
         : null;
     _myReports = _repository?.watchMyReports();
     _mapReports = _repository?.watchMapReports();
@@ -173,7 +186,9 @@ class _MainNavigationState extends State<MainNavigation> {
     _networkSubscription = widget.networkStatus.changes.listen(
       _handleNetworkChange,
       onError: (Object error) {
-        if (mounted) setState(() => _syncMessage = 'Network monitor error: $error');
+        if (mounted) {
+          setState(() => _syncMessage = 'Network monitor error: $error');
+        }
       },
     );
   }
@@ -192,7 +207,13 @@ class _MainNavigationState extends State<MainNavigation> {
       if (online) await _syncPendingReports();
     } on PlatformException catch (error) {
       if (mounted) {
-        setState(() => _syncMessage = 'Network status unavailable: ${error.message}');
+        setState(
+          () => _syncMessage = 'Network status unavailable: ${error.message}',
+        );
+      }
+    } on MissingPluginException catch (error) {
+      if (mounted) {
+        setState(() => _syncMessage = 'Network status unavailable: $error');
       }
     }
   }
@@ -221,7 +242,9 @@ class _MainNavigationState extends State<MainNavigation> {
         );
       }
     } on MissingPluginException catch (error) {
-      if (mounted) setState(() => _syncMessage = 'Cloud sync unavailable: $error');
+      if (mounted) {
+        setState(() => _syncMessage = 'Cloud sync unavailable: $error');
+      }
     } on PlatformException catch (error) {
       if (mounted) {
         setState(
@@ -332,10 +355,7 @@ class _MainNavigationState extends State<MainNavigation> {
                     ],
                   ),
                 Expanded(
-                  child: IndexedStack(
-                    index: _selectedIndex,
-                    children: pages,
-                  ),
+                  child: IndexedStack(index: _selectedIndex, children: pages),
                 ),
               ],
             ),

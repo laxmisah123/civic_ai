@@ -32,6 +32,8 @@
 	<string>Select a photo of a civic issue to include with your report.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
 	<string>Attach your current location to a civic issue report when you choose.</string>
+	<key>GMSApiKey</key>
+	<string>$(GOOGLE_MAPS_API_KEY)</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>
